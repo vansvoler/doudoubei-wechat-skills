@@ -1,0 +1,8 @@
+interface:
+  display_name: "豆豆贝·单词结构化信息图"
+  short_description: "生成豆豆贝公众号结构化信息图"
+  brand_color: "#2F6DF6"
+  default_prompt: "Use $doudoubei-word-structured-illustration to generate branded structured illustration PNGs for this article."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yuanxuetong Structured Illustrations</title>
+  <style>
+    :root {
+      --blue: #1e51a2;
+      --teal: #26b7bc;
+      --mint: #bedfc2;
+      --mid-blue: #6f94cd;
+      --light-blue: #c7d9f0;
+      --gray: #727171;
+      --line: #dcdddd;
+      --red: #ea5457;
+      --ink: #231815;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eef3f8;
+      color: var(--ink);
+      font-family: "Source Han Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    .stage {
+      display: grid;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .page {
+      position: relative;
+      width: 1024px;
+      min-height: 1536px;
+      overflow: hidden;
+      background: var(--white);
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      color: var(--light-blue);
+      opacity: .22;
+      font-family: "Host Grotesk", "OPPO Sans", Arial, sans-serif;
+      font-weight: 800;
+      line-height: 1;
+      content: "Yes!";
+      pointer-events: none;
+    }
+
+    .page::before {
+      top: 64px;
+      right: -78px;
+      font-size: 210px;
+      transform: rotate(-6deg);
+    }
+
+    .page::after {
+      left: -110px;
+      bottom: -40px;
+      color: var(--mint);
+      font-size: 260px;
+      transform: rotate(-12deg);
+    }
+
+    .brand-mark {
+      position: absolute;
+      top: 42px;
+      left: 56px;
+      color: var(--blue);
+      font: 600 21px/1 "Host Grotesk", "OPPO Sans", Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .brand-mark::after {
+      display: block;
+      width: 42px;
+      height: 5px;
+      margin-top: 12px;
+      background: var(--blue);
+      content: "";
+    }
+
+    .page-no {
+      position: absolute;
+      top: 34px;
+      right: 56px;
+      color: var(--blue);
+      font: 300 48px/1 "Host Grotesk", "OPPO Sans", Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+
+    .title {
+      margin: 118px 72px 0;
+      color: var(--blue);
+      font-size: 64px;
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 24px 72px 0;
+      color: var(--gray);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .subtitle::before,
+    .subtitle::after {
+      height: 2px;
+      background: linear-gradient(90deg, var(--blue), var(--teal));
+      content: "";
+      opacity: .85;
+    }
+
+    .subtitle::before { width: 108px; }
+    .subtitle::after { flex: 1; max-width: 190px; }
+
+    .content {
+      margin: 64px 70px 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      border: 2px solid rgba(30, 81, 162, .72);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .9);
+      box-shadow: 0 8px 22px rgba(30, 81, 162, .08);
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font: 800 30px/1 "Host Grotesk", "OPPO Sans", Arial, sans-serif;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: rgba(38, 183, 188, .12);
+      color: var(--teal);
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      color: var(--blue);
+      font-size: 32px;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    .process {
+      position: relative;
+      display: grid;
+      gap: 22px;
+    }
+
+    .process::before {
+      position: absolute;
+      top: 40px;
+      bottom: 40px;
+      left: 28px;
+      width: 4px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, var(--blue), var(--teal), var(--mint));
+      content: "";
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 22px;
+      align-items: start;
+      min-height: 136px;
+      padding: 28px 30px 24px 0;
+    }
+
+    .step .num {
+      position: relative;
+      z-index: 1;
+      margin-left: 0;
+      box-shadow: 0 0 0 10px #fff;
+    }
+
+    .step:nth-child(even) .num { background: var(--teal); }
+
+    .matrix {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matrix .card {
+      min-height: 260px;
+      padding: 34px 30px 30px;
+    }
+
+    .matrix .tag { margin-bottom: 22px; }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .phase {
+      position: relative;
+      min-height: 520px;
+      padding: 104px 24px 30px;
+      text-align: center;
+    }
+
+    .phase .num {
+      position: absolute;
+      top: 22px;
+      left: 50%;
+      width: 70px;
+      height: 70px;
+      transform: translateX(-50%);
+      box-shadow: 0 0 0 10px #fff;
+      font-size: 34px;
+    }
+
+    .phase:nth-child(even) .num { background: var(--teal); }
+
+    .footer-note {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 54px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      color: var(--gray);
+      font: 400 16px/1.2 "Host Grotesk", "OPPO Sans", Arial, sans-serif;
+      letter-spacing: 4px;
+    }
+
+    .footer-note::before,
+    .footer-note::after {
+      height: 2px;
+      background: var(--blue);
+      content: "";
+      opacity: .72;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="page" id="process-example" data-export data-filename="process-example.png">
+      <div class="brand-mark">YUANXUETONG</div>
+      <div class="page-no">01</div>
+      <h1 class="title">服务流程图标题</h1>
+      <div class="subtitle">用 5-7 步说清楚服务闭环</div>
+      <div class="content process">
+        <article class="step">
+          <div class="num">1</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>节点名称</h3>
+            <p>一句话说明这个步骤解决什么问题。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>节点名称</h3>
+            <p>保持短句，不把正文段落全部搬进图片。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>节点名称</h3>
+            <p>每张图只表达一个主逻辑。</p>
+          </div>
+        </article>
+      </div>
+      <div class="footer-note">YES, YOU CAN.</div>
+    </section>
+
+    <section class="page" id="matrix-example" data-export data-filename="matrix-example.png">
+      <div class="brand-mark">YUANXUETONG</div>
+      <div class="page-no">02</div>
+      <h1 class="title">产品体系图标题</h1>
+      <div class="subtitle">用分组结构降低阅读成本</div>
+      <div class="content grid matrix">
+        <article class="card">
+          <span class="tag">模块一</span>
+          <h3>标题</h3>
+          <p>适合课程、服务、学生画像或优势模块。</p>
+        </article>
+        <article class="card">
+          <span class="tag">模块二</span>
+          <h3>标题</h3>
+          <p>控制文字密度，优先保留关键词。</p>
+        </article>
+        <article class="card">
+          <span class="tag">模块三</span>
+          <h3>标题</h3>
+          <p>需要更多层级时，拆成两张图。</p>
+        </article>
+        <article class="card">
+          <span class="tag">模块四</span>
+          <h3>标题</h3>
+          <p>保持留白、边距和品牌色比例。</p>
+        </article>
+      </div>
+      <div class="footer-note">YES, YOU CAN.</div>
+    </section>
+
+    <section class="page" id="timeline-example" data-export data-filename="timeline-example.png">
+      <div class="brand-mark">YUANXUETONG</div>
+      <div class="page-no">03</div>
+      <h1 class="title">学习路径图标题</h1>
+      <div class="subtitle">用阶段说明从现状到目标</div>
+      <div class="content timeline">
+        <article class="card phase">
+          <div class="num">1</div>
+          <h3>诊断</h3>
+          <p>明确基础、目标和优先级。</p>
+        </article>
+        <article class="card phase">
+          <div class="num">2</div>
+          <h3>规划</h3>
+          <p>拆分阶段任务和课程安排。</p>
+        </article>
+        <article class="card phase">
+          <div class="num">3</div>
+          <h3>提升</h3>
+          <p>围绕薄弱项持续训练。</p>
+        </article>
+        <article class="card phase">
+          <div class="num">4</div>
+          <h3>反馈</h3>
+          <p>复盘数据，调整下一步。</p>
+        </article>
+      </div>
+      <div class="footer-note">YES, YOU CAN.</div>
+    </section>
+  </main>
+</body>
+</html>

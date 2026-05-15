@@ -1,0 +1,8 @@
+interface:
+  display_name: "渊学通公众号排版"
+  short_description: "生成渊学通公众号文章的微信兼容HTML排版模板与组件"
+  brand_color: "#1E51A2"
+  default_prompt: "Use $yuanxuetong-wechat-layout to turn this draft into WeChat-compatible inline HTML for 渊学通."
+
+policy:
+  allow_implicit_invocation: true

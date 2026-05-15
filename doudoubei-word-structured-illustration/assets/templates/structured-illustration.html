@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doudoubei Structured Illustrations</title>
+  <style>
+    :root {
+      --blue: #2f6df6;
+      --navy: #071f55;
+      --orange: #ffa51e;
+      --gray: #647086;
+      --light-blue: #f3f7ff;
+      --light-orange: #fff6e7;
+      --line: #dde7ff;
+      --ink: #1f2937;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #eef3ff;
+      color: var(--ink);
+      font-family: "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", Arial, sans-serif;
+    }
+
+    .stage {
+      display: grid;
+      gap: 40px;
+      padding: 40px;
+    }
+
+    .page {
+      position: relative;
+      width: 1024px;
+      min-height: 1536px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 90% 12%, rgba(255, 165, 30, .14) 0 110px, transparent 112px),
+        radial-gradient(circle at 8% 90%, rgba(47, 109, 246, .12) 0 160px, transparent 162px),
+        var(--white);
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      border: 18px solid var(--blue);
+      border-radius: 999px;
+      opacity: .1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page::before {
+      top: -130px;
+      right: -120px;
+      width: 330px;
+      height: 330px;
+    }
+
+    .page::after {
+      left: -155px;
+      bottom: -120px;
+      width: 390px;
+      height: 390px;
+      border-color: var(--orange);
+    }
+
+    .brand-logo {
+      position: absolute;
+      top: 38px;
+      left: 56px;
+      width: 340px;
+      height: auto;
+    }
+
+    .page-no {
+      position: absolute;
+      top: 42px;
+      right: 56px;
+      color: var(--blue);
+      font: 800 42px/1 Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .title {
+      margin: 150px 72px 0;
+      color: var(--navy);
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin: 24px 72px 0;
+      color: var(--gray);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .subtitle::before {
+      width: 84px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--orange);
+      content: "";
+      flex: 0 0 auto;
+    }
+
+    .content {
+      margin: 62px 70px 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 22px;
+    }
+
+    .card {
+      border: 2px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 12px 28px rgba(47, 109, 246, .09);
+    }
+
+    .num {
+      display: grid;
+      place-items: center;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font: 800 30px/1 Arial, sans-serif;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 42px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--light-orange);
+      color: var(--orange);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .card h3 {
+      margin: 0 0 12px;
+      color: var(--navy);
+      font-size: 33px;
+      line-height: 1.18;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 23px;
+      line-height: 1.5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 150px;
+      min-height: 46px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .loop {
+      position: relative;
+      height: 840px;
+    }
+
+    .loop-ring {
+      position: absolute;
+      top: 120px;
+      left: 142px;
+      width: 600px;
+      height: 600px;
+      border: 20px solid rgba(47, 109, 246, .16);
+      border-radius: 50%;
+    }
+
+    .loop-ring::before {
+      position: absolute;
+      right: 26px;
+      bottom: 54px;
+      width: 94px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--orange);
+      transform: rotate(32deg);
+      content: "";
+    }
+
+    .loop-card {
+      position: absolute;
+      width: 295px;
+      min-height: 176px;
+      padding: 26px 26px 24px;
+    }
+
+    .loop-card:nth-child(2) { top: 0; left: 295px; }
+    .loop-card:nth-child(3) { top: 238px; right: 0; }
+    .loop-card:nth-child(4) { bottom: 34px; left: 295px; }
+    .loop-card:nth-child(5) { top: 238px; left: 0; }
+
+    .center-badge {
+      position: absolute;
+      top: 324px;
+      left: 50%;
+      display: grid;
+      place-items: center;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #fff;
+      text-align: center;
+      transform: translateX(-50%);
+      box-shadow: 0 18px 40px rgba(7, 31, 85, .2);
+    }
+
+    .center-badge strong {
+      display: block;
+      font-size: 42px;
+      line-height: 1.18;
+    }
+
+    .center-badge span {
+      display: block;
+      margin-top: 10px;
+      color: #dce7ff;
+      font-size: 22px;
+      line-height: 1.3;
+    }
+
+    .matrix {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matrix .card {
+      min-height: 278px;
+      padding: 34px 30px 30px;
+    }
+
+    .matrix .tag { margin-bottom: 22px; }
+
+    .process {
+      position: relative;
+      display: grid;
+      gap: 22px;
+    }
+
+    .process::before {
+      position: absolute;
+      top: 42px;
+      bottom: 42px;
+      left: 30px;
+      width: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--blue), var(--orange));
+      content: "";
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 78px 1fr;
+      gap: 22px;
+      align-items: start;
+      min-height: 138px;
+      padding: 26px 30px 22px 0;
+    }
+
+    .step .num {
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 10px #fff;
+    }
+
+    .step:nth-child(even) .num { background: var(--orange); }
+
+    .footer-note {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      bottom: 54px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      color: var(--gray);
+      font: 700 17px/1.2 Arial, sans-serif;
+      letter-spacing: 2px;
+    }
+
+    .footer-note::before,
+    .footer-note::after {
+      height: 3px;
+      border-radius: 999px;
+      background: var(--blue);
+      content: "";
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="page" id="memory-loop-example" data-export data-filename="memory-loop-example.png">
+      <img class="brand-logo" src="../logos/doudoubei-logo.png" alt="豆豆贝·单词">
+      <div class="page-no">01</div>
+      <h1 class="title">孩子为什么背了又忘？</h1>
+      <div class="subtitle">单词要在节奏里反复被唤醒</div>
+      <div class="content loop">
+        <div class="loop-ring"></div>
+        <article class="card loop-card">
+          <span class="tag">学习</span>
+          <h3>先理解</h3>
+          <p>读准、看懂、知道词在句子里怎么用。</p>
+        </article>
+        <article class="card loop-card">
+          <span class="tag">复现</span>
+          <h3>快忘前再见</h3>
+          <p>按记忆曲线安排回看，降低遗忘速度。</p>
+        </article>
+        <article class="card loop-card">
+          <span class="tag">语境</span>
+          <h3>放回句子</h3>
+          <p>不是只背中文，而是形成可迁移的语感。</p>
+        </article>
+        <article class="card loop-card">
+          <span class="tag">反馈</span>
+          <h3>真人纠偏</h3>
+          <p>老师及时带读、纠音、提醒和鼓励。</p>
+        </article>
+        <div class="center-badge">
+          <div>
+            <strong>记得住</strong>
+            <span>不是硬背<br>是有节奏地复习</span>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">1对1真人陪学 · 学英语不废妈</div>
+    </section>
+
+    <section class="page" id="method-matrix-example" data-export data-filename="method-matrix-example.png">
+      <img class="brand-logo" src="../logos/doudoubei-logo.png" alt="豆豆贝·单词">
+      <div class="page-no">02</div>
+      <h1 class="title">豆豆贝怎么帮孩子记单词？</h1>
+      <div class="subtitle">四个模块，把低效硬背变成可执行方法</div>
+      <div class="content grid matrix">
+        <article class="card">
+          <span class="tag">01</span>
+          <h3>科学记忆曲线</h3>
+          <p>不是一次背完，而是在关键时间点复现。</p>
+        </article>
+        <article class="card">
+          <span class="tag">02</span>
+          <h3>句子语境记忆</h3>
+          <p>把词放回句子，理解搭配和真实用法。</p>
+        </article>
+        <article class="card">
+          <span class="tag">03</span>
+          <h3>1 对 1 真人陪学</h3>
+          <p>有人带读、纠音、反馈，减少家长消耗。</p>
+        </article>
+        <article class="card">
+          <span class="tag">04</span>
+          <h3>高速高效</h3>
+          <p>少做无效重复，把时间花在真正会忘的词上。</p>
+        </article>
+      </div>
+      <div class="footer-note">DOUDOUBEI WORD STUDY</div>
+    </section>
+
+    <section class="page" id="service-process-example" data-export data-filename="service-process-example.png">
+      <img class="brand-logo" src="../logos/doudoubei-logo.png" alt="豆豆贝·单词">
+      <div class="page-no">03</div>
+      <h1 class="title">真人陪学课里，会发生什么？</h1>
+      <div class="subtitle">把最消耗家长的陪学环节接过去</div>
+      <div class="content process">
+        <article class="step">
+          <div class="num">1</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>确认词表和目标</h3>
+            <p>根据孩子当前任务，确定当天学习重点。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">2</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>真人带读纠音</h3>
+            <p>老师陪孩子说出来，及时修正读音和节奏。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">3</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>放进句子理解</h3>
+            <p>用短句建立语境，不只记中文解释。</p>
+          </div>
+        </article>
+        <article class="step">
+          <div class="num">4</div>
+          <div class="card" style="padding: 28px 30px;">
+            <h3>复习回看反馈</h3>
+            <p>记录掌握情况，安排下次复现和薄弱点。</p>
+          </div>
+        </article>
+      </div>
+      <div class="footer-note">1对1真人陪学 · 学英语不废妈</div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+interface:
+  display_name: "渊学通结构化插图"
+  short_description: "生成渊学通 VIS 合规结构化插图"
+  brand_color: "#1E51A2"
+  default_prompt: "Use $yuanxuetong-structured-illustration to generate VIS-compliant structured illustration PNGs for this article."
+
+policy:
+  allow_implicit_invocation: true
